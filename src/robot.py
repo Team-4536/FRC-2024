@@ -1,5 +1,6 @@
 import math
 
+from line_profiler.explicit_profiler import F
 import wpilib
 from ntcore import NetworkTableInstance
 from pathplannerlib.controller import PIDConstants, PPHolonomicDriveController
@@ -103,8 +104,10 @@ class RobotInputs:
         #     self.angleTarget = self.TARGET_SOURCE
         # elif self.driveCtrlr.getXButton():  # left
         #     self.angleTarget = self.TARGET_LEFT
+        if self.armCtrlr.getXButton():
+            self.allowShoot = True
+        
 
-        self.allowShoot = self.armCtrlr.getXButton()
 
         # arm controller
         self.intake = self.armCtrlr.getAButton()
@@ -300,7 +303,10 @@ class Robot(wpilib.TimedRobot):
             self.hal.controlProfile = self.controlChooser.getSelected()
 
         self.table.putBoolean("Outside (Caution)", self.outsideCaution)
-
+        self.table.putBoolean("Drive X Button", self.input.driveCtrlr.getXButton())
+        self.table.putBoolean("Drive X Button pressed", self.input.driveCtrlr.getXButtonPressed())
+        if self.noteStateMachine.state == 0:
+            self.hal.allowShoot = False
         profiler.end("robotPeriodic")
 
     def teleopInit(self) -> None:

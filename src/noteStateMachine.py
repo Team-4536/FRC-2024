@@ -137,6 +137,7 @@ class NoteStateMachine:
                 and abs(hal.shooterAngVelocityMeasured - self.speedSetpoint) < 60
             )
 
+
         self.onCamTarget = False
         if self.state == self.AIMING or self.state == self.SHOOTING:
             self.onCamTarget = abs(hal.camPos - self.camSetpoint) < 0.05
@@ -144,6 +145,7 @@ class NoteStateMachine:
         if self.state == self.START:
             hal.shooterIntakeSpeed = 0
             hal.intakeSpeeds = [0, 0]
+            hal.allowShoot = False
             aimTarget = 0
             speedTarget = 0
             camTarget = 0
@@ -193,6 +195,9 @@ class NoteStateMachine:
             aimTarget = 0
             speedTarget = 0
             camTarget = 0
+
+        self.table.putNumber("state", self.state)
+        self.table.putBoolean("allowShoot", hal.allowShoot)
 
         self.PIDaimSetpoint = (
             aimTarget - self.PIDaimSetpoint
