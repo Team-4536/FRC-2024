@@ -1,6 +1,6 @@
 import math
 
-from line_profiler.explicit_profiler import F
+# from line_profiler.explicit_profiler import F
 import wpilib
 from ntcore import NetworkTableInstance
 from pathplannerlib.controller import PIDConstants, PPHolonomicDriveController
@@ -29,12 +29,13 @@ class RobotInputs:
     TARGET_SOURCE = 4
 
     def __init__(self) -> None:
-        self.driveCtrlr = wpilib.XboxController(0)
-        self.armCtrlr = wpilib.XboxController(1)
+        self.proxyCtrlr = wpilib.Joystick(0)
+        self.driveCtrlr = wpilib.XboxController(1)
+        self.armCtrlr = wpilib.XboxController(2)
         self.buttonPanel = wpilib.Joystick(4)
 
-        self.driveScalar = CircularScalar(0.06, 1)
-        self.turningScalar = CircularScalar(0.1, 1)
+        self.driveScalar = CircularScalar(0.12, 1)
+        self.turningScalar = CircularScalar(0.4, 1)
         self.allowShoot = False
         self.manualAimScalar = Scalar(deadZone=0.1)
 
@@ -81,10 +82,10 @@ class RobotInputs:
     def update(self) -> None:
         ##flipped x and y inputs so they are relative to bot
         self.driveX, self.driveY = self.driveScalar.Scale(
-            -self.driveCtrlr.getLeftY(), -self.driveCtrlr.getLeftX()
+            -self.proxyCtrlr.getY(), -self.proxyCtrlr.getX()
         )
         self.turningX, self.turningY = self.turningScalar.Scale(
-            self.driveCtrlr.getRightX(), -self.driveCtrlr.getRightY()
+            self.proxyCtrlr.getTwist(), -self.proxyCtrlr.getTwist()
         )
 
         self.turningPIDButton = self.driveCtrlr.getLeftBumper()
@@ -343,7 +344,7 @@ class Robot(wpilib.TimedRobot):
 
         # drive scalars (scalars range from 0.0-5.0)
         if self.controlMode == "comp":
-            speedControlEdited = lerp(1, 5.0, self.input.speedCtrl)
+            speedControlEdited = lerp(1.25, 2.5, self.input.speedCtrl)
             turnScalar = 6
         elif self.controlMode == "child":
             speedControlEdited = 0.5

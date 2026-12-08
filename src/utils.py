@@ -55,3 +55,14 @@ class CircularScalar:
         stickXY = stickXY.rotateBy(Rotation2d(angle))
 
         return stickXY.x, stickXY.y
+
+    # def TwistScale(self, x: float, y: float):
+    #     angle = math.atan2(y, x)
+    #     mag = math.hypot(x, y)
+
+    #     ScaledMag = self.scalar.scale(mag)
+
+    #     stickXY = Translation2d(ScaledMag, 0)
+    #     stickXY = stickXY.rotateBy(Rotation2d(angle))
+
+    #     return stickXY.x, stickXY.y
