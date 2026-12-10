@@ -102,27 +102,27 @@ class RobotInputs():
             self.angleTarget = self.TARGET_LEFT
 
         # arm controller
-        self.intake = self.armCtrlr.getAButton()
+        self.intake = self.proxyCtrlr.getRawButton(2)
 
-        self.manualLightFlash = self.armCtrlr.getStartButtonPressed()
+        self.manualLightFlash = self.armCtrlr.getRawButton(3)
 
 
         #POV is also known as the Dpad, 0 is centered on top, angles go clockwise
         self.aim = ShooterTarget.NONE
-        if(self.armCtrlr.getPOV() != -1):
-            if self.armCtrlr.getPOV() < 10 or self.armCtrlr.getPOV() > 350: # up
+        if(self.proxyCtrlr.getPOV() != -1):
+            if self.proxyCtrlr.getPOV() < 10 or self.proxyCtrlr.getPOV() > 350: # up
                 self.aim = ShooterTarget.SUBWOOFER
-            elif self.armCtrlr.getPOV() < 280  and self.armCtrlr.getPOV() > 260: # left
+            elif self.proxyCtrlr.getPOV() < 280  and self.proxyCtrlr.getPOV() > 260: # left
                 self.aim = ShooterTarget.PODIUM
-            elif self.armCtrlr.getPOV() < 190 and self.armCtrlr.getPOV() > 170: # down
+            elif self.proxyCtrlr.getPOV() < 190 and self.proxyCtrlr.getPOV() > 170: # down
                 self.aim = ShooterTarget.AMP
-            elif self.armCtrlr.getPOV() < 100 and self.armCtrlr.getPOV() > 80: # right
+            elif self.proxyCtrlr.getPOV() < 100 and self.proxyCtrlr.getPOV() > 80: # right
                 self.aim = ShooterTarget.LOB
                 print("pob pressed")
 
-        self.rev = self.armCtrlr.getLeftTriggerAxis() > 0.2
-        self.shoot = self.armCtrlr.getLeftBumper()
-        self.camTemp = -self.armCtrlr.getRightY()
+        self.rev = self.proxyCtrlr.getRawButton(4)
+        self.shoot = self.proxyCtrlr.getTrigger()
+        self.camTemp = self.proxyCtrlr.getRawButton(9)
         self.feed = self.intake
 
 
